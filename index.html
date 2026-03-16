@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Skill Trust Passport</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <div class="app-root">
+    
+    <!-- ══ LOGIN PAGE ══ -->
+    <div class="page active" id="pg-login">
+      <div class="auth-wrap">
+        <div class="auth-left">
+          <div class="brand-z">
+            <div class="brand-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/><circle cx="17" cy="17" r="3" fill="#2563eb" stroke="none"/><path d="M16 17l.8.8 1.5-1.5" stroke="#fff" stroke-width="1.5"/></svg></div>
+            <div class="brand-name">Skill Trust<br>Passport</div>
+            <div class="brand-tag">Verified Digital Identity</div>
+          </div>
+          <div class="passport-mini">
+            <div class="pm-top"><div class="pm-label">Skill Passport · Verified</div><div class="pm-chip"></div></div>
+            <div class="pm-av">AK</div>
+            <div class="pm-name">Arjun Kumar</div>
+            <div class="pm-role">Full Stack Developer · VIT University</div>
+            <div class="pm-badges"><span class="pmb pmb-b">React.js</span><span class="pmb pmb-b">Node.js</span><span class="pmb pmb-g">Verified</span><span class="pmb pmb-a">Top 12%</span></div>
+            <div class="pm-trust"><span class="pm-tl">Trust Score</span><div class="pm-tb"><div class="pm-tf" style="width:72%"></div></div><span class="pm-tn">72/100</span></div>
+          </div>
+          <div class="auth-quote"><p>"Your skills, verified.<br>Your future, trusted."</p></div>
+        </div>
+        <div class="auth-right">
+          <div class="form-title">Welcome back</div>
+          <div class="form-sub">Sign in to your skill passport</div>
+          <div class="role-grid4">
+            <div class="rc sel" onclick="selRC(this)"><div class="rc-icon" style="background:#eef3ff"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><div class="rc-title">Student / Pro</div></div>
+            <div class="rc" onclick="selRC(this)"><div class="rc-icon" style="background:#edf7f2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div><div class="rc-title">Recruiter</div></div>
+            <div class="rc" onclick="selRC(this)"><div class="rc-icon" style="background:#f5eeff"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><div class="rc-title">Institution</div></div>
+            <div class="rc" onclick="selRC(this)"><div class="rc-icon" style="background:#fefce8"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ca8a04" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div><div class="rc-title">Company</div></div>
+          </div>
+          <label class="fl">Email address</label><input type="email" id="login-email" class="fi" placeholder="you@example.com"/>
+          <label class="fl">Password</label><input type="password" id="login-password" class="fi" placeholder="••••••••" style="margin-bottom:10px;"/>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;"><label style="display:flex;align-items:center;gap:6px;font-size:12px;color:#666;cursor:pointer;"><input type="checkbox"> Remember me</label><button class="link-btn">Forgot password?</button></div>
+          <button class="btn-primary" onclick="signIn()">Sign in to passport <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+          <div class="divider"><div class="div-line"></div><span class="div-txt">or continue with</span><div class="div-line"></div></div>
+          <div class="social-row">
+            <button class="soc-btn"><svg width="13" height="13" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>Google</button>
+            <button class="soc-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="#555"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</button>
+          </div>
+          <div class="switch-row">No account? <button class="link-btn" onclick="goPage('signup')">Create your passport →</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SIGNUP PAGE ══ -->
+    <div class="page" id="pg-signup">
+      <div class="auth-wrap">
+        <div class="auth-left">
+          <div class="brand-z">
+            <div class="brand-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/><circle cx="17" cy="17" r="3" fill="#2563eb" stroke="none"/><path d="M16 17l.8.8 1.5-1.5" stroke="#fff" stroke-width="1.5"/></svg></div>
+            <div class="brand-name">Skill Trust<br>Passport</div>
+            <div class="brand-tag">Create your identity</div>
+          </div>
+          <div class="steps-col">
+            <div class="step-row"><div class="sn sn-act" id="sn1">1</div><div><div class="si-title" id="st1">Account setup</div><div class="si-desc">Your login credentials</div></div></div>
+            <div class="step-conn"></div>
+            <div class="step-row"><div class="sn sn-todo" id="sn2">2</div><div><div class="si-title muted" id="st2">Choose your role</div><div class="si-desc">How you'll use the platform</div></div></div>
+            <div class="step-conn"></div>
+            <div class="step-row"><div class="sn sn-todo" id="sn3">3</div><div><div class="si-title muted" id="st3">Add your skills</div><div class="si-desc">Build your passport</div></div></div>
+            <div class="step-conn"></div>
+            <div class="step-row"><div class="sn sn-todo" id="sn4">4</div><div><div class="si-title muted" id="st4">Passport ready</div><div class="si-desc">Start verifying credentials</div></div></div>
+          </div>
+          <div class="auth-quote"><p>"Trusted skills open<br>doors that resumes can't."</p></div>
+        </div>
+        <div class="auth-right" style="padding:36px 52px;">
+          <div class="prog-bar"><div class="prog-fill" id="prog" style="width:25%"></div></div>
+          <!-- Step 1 -->
+          <div id="reg1">
+            <div class="form-title">Create account</div><div class="form-sub">Build your verified skill identity</div>
+            <div class="fi-row" style="margin-bottom:0;"><div><label class="fl">First name</label><input type="text" id="signup-firstname" class="fi" placeholder="Arjun"/></div><div><label class="fl">Last name</label><input type="text" id="signup-lastname" class="fi" placeholder="Kumar"/></div></div>
+            <label class="fl">Email</label><input type="email" id="signup-email" class="fi" placeholder="arjun@example.com"/>
+            <label class="fl">Password</label><input type="password" class="fi" id="pw" placeholder="Create a strong password" oninput="chkPw(this.value)" style="margin-bottom:4px;"/>
+            <div class="pw-bar" style="margin-bottom:3px;"><div class="pw-seg" id="ps1"></div><div class="pw-seg" id="ps2"></div><div class="pw-seg" id="ps3"></div><div class="pw-seg" id="ps4"></div></div>
+            <div class="pw-lbl" id="pslbl" style="margin-bottom:10px;">Enter a password</div>
+            <label class="fl">Confirm password</label><input type="password" class="fi" placeholder="Repeat password"/>
+            <button class="btn-primary" onclick="regStep(2)">Continue <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+            <div class="switch-row">Have an account? <button class="link-btn" onclick="goPage('login')">Sign in →</button></div>
+          </div>
+          <!-- Step 2 -->
+          <div id="reg2" style="display:none;">
+            <div class="form-title">What describes you?</div><div class="form-sub">We'll personalise your passport</div>
+            <div class="role-grid4">
+              <div class="rc sel" onclick="selRC(this)"><div class="rc-icon" style="background:#eef3ff"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><div class="rc-title">Student</div><div class="rc-desc">Building skills</div></div>
+              <div class="rc" onclick="selRC(this)"><div class="rc-icon" style="background:#edf7f2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div><div class="rc-title">Professional</div><div class="rc-desc">Career skills</div></div>
+              <div class="rc" onclick="selRC(this)"><div class="rc-icon" style="background:#fefce8"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ca8a04" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div><div class="rc-title">Recruiter</div><div class="rc-desc">Verify candidates</div></div>
+              <div class="rc" onclick="selRC(this)"><div class="rc-icon" style="background:#f5eeff"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><div class="rc-title">Institution</div><div class="rc-desc">Issue certificates</div></div>
+            </div>
+            <label class="fl">Institution / Company</label><input type="text" id="signup-institution" class="fi" placeholder="e.g. VIT University, Infosys..."/>
+            <label class="fl">Field of study</label><select id="signup-field" class="fi"><option>Computer Science & Engineering</option><option>Data Science & AI</option><option>Web Development</option><option>Cybersecurity</option><option>Product Management</option></select>
+            <div class="btn-row"><button class="btn-secondary" onclick="regStep(1)">Back</button><button class="btn-primary" onclick="regStep(3)">Continue <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
+          </div>
+          <!-- Step 3 -->
+          <div id="reg3" style="display:none;">
+            <div class="form-title">Add your skills</div><div class="form-sub">Foundation of your passport</div>
+            <label class="fl">Your skills</label>
+            <div class="skill-tags" id="stags"></div>
+            <input type="text" class="fi" placeholder="Type a skill and press Enter..." id="ski" onkeydown="addSk(event)" style="margin-top:5px;"/>
+            <div class="sugg" id="sug">
+              <span class="sg" onclick="addSug(this)">React.js</span><span class="sg" onclick="addSug(this)">TypeScript</span><span class="sg" onclick="addSug(this)">Node.js</span><span class="sg" onclick="addSug(this)">Python</span><span class="sg" onclick="addSug(this)">SQL</span><span class="sg" onclick="addSug(this)">Machine Learning</span><span class="sg" onclick="addSug(this)">Git</span><span class="sg" onclick="addSug(this)">Docker</span><span class="sg" onclick="addSug(this)">AWS</span>
+            </div>
+            <div class="fi-row" style="margin-bottom:12px;"><div><label class="fl">Experience level</label><select class="fi" id="skill-level"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select></div><div><label class="fl">Years of experience</label><select class="fi" id="skill-years"><option>Less than 1 year</option><option selected>1–2 years</option><option>3–5 years</option><option>5+ years</option></select></div></div>
+            <label class="fl">GitHub profile (optional)</label><input type="text" id="signup-github" class="fi" placeholder="https://github.com/username"/>
+            <div class="terms-row"><input type="checkbox" id="terms" checked/><div class="terms-text">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</div></div>
+            <div class="btn-row"><button class="btn-secondary" onclick="regStep(2)">Back</button><button class="btn-primary" onclick="signUp()">Create my passport <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
+          </div>
+          <!-- Step 4 -->
+          <div id="reg4" style="display:none;">
+            <div class="succ-wrap">
+              <div class="succ-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+              <div class="succ-title">Passport is ready!</div>
+              <div class="succ-sub">Your verified digital identity is live.</div>
+              <div class="pp-prev"><div class="pp-label">Skill Passport · New Member</div><div class="pp-av" id="succ-av">AK</div><div class="pp-nm" id="succ-name">Arjun Kumar</div><div class="pp-rl" id="succ-role">Student · Computer Science</div><div class="pp-tags" id="pp-tags"></div><div class="pp-tr"><span class="pp-tl">Trust Score</span><div class="pp-tb"><div class="pp-tf"></div></div><span class="pp-tn" id="succ-trust">40/100</span></div></div>
+              <button class="btn-primary" onclick="goPage('dashboard')">Go to dashboard <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ MAIN DASHBOARD ══ -->
+    <div class="page" id="pg-dashboard">
+      <div class="main-wrap">
+        <!-- Sidebar -->
+        <div class="sidebar">
+          <div class="sb-brand">
+            <div class="sb-logo">
+              <div class="sb-li"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/><circle cx="17" cy="17" r="3" fill="#2563eb" stroke="none"/><path d="M16 17l.8.8 1.5-1.5" stroke="#fff" stroke-width="1.5"/></svg></div>
+              <div class="sb-lt">Skill Trust<br>Passport</div>
+            </div>
+          </div>
+          <div class="sb-nav">
+            <div class="nav-sec">Main</div>
+            <div class="ni active" onclick="navTo('home',this)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Dashboard</div>
+            <div class="ni" onclick="navTo('public',this)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>My Passport<span class="nb">Public</span></div>
+            <div class="ni" onclick="navTo('home',this)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>Skills<span class="nb" id="skill-count">8</span></div>
+            <div class="ni" onclick="navTo('home',this)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>Certifications<span class="nb" id="cert-count">3</span></div>
+            <div class="nav-sec">Tools</div>
+            <div class="ni" onclick="navTo('recruiter',this)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Recruiter Portal</div>
+            <div class="ni" onclick="navTo('ai',this)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>AI Tools</div>
+            <div class="nav-sec">Account</div>
+            <div class="ni" onclick="signOut()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Sign out</div>
+          </div>
+          <div class="sb-user"><div class="sb-av" id="sb-av">AK</div><div><div class="sb-un" id="sb-un">Arjun Kumar</div><div class="sb-ur" id="sb-ur">Student · VIT University</div></div></div>
+        </div>
+
+        <div class="main-body">
+
+          <!-- ─── HOME VIEW ─── -->
+          <div class="view active" id="view-home">
+            <div class="topbar"><div><div class="tb-title">My Dashboard</div><div class="tb-sub" id="welcome-msg">Welcome back, Arjun — passport 72% complete</div></div><div class="tb-right"><button class="tb-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Share</button><button class="tb-btn tb-btn-p"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>Edit profile</button></div></div>
+            <div class="pc">
+              <div class="ph"><div class="ph-l"><div class="ph-lbl" id="ph-passport-id">Skill Passport · STP-2024-AK7823</div><div class="ph-user"><div class="ph-av" id="ph-av">AK</div><div><div class="ph-name" id="ph-name">Arjun Kumar</div><div class="ph-role" id="ph-role">Full Stack Developer · VIT University, 2024</div><div class="ph-ver"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Identity Verified</div></div></div><div class="ph-badges" id="ph-badges"></div><div class="ph-trust"><span class="ph-tl">Trust Score</span><div class="ph-tb"><div class="ph-tf" id="ph-trust-fill" style="width:72%"></div></div><span class="ph-tn" id="ph-trust-val">72/100</span></div></div><div class="ph-r"><div class="qr-wrap"><svg width="50" height="50" viewBox="0 0 52 52" fill="none"><rect x="4" y="4" width="18" height="18" rx="2" fill="#06101e" stroke="#2563eb" stroke-width="1.5"/><rect x="8" y="8" width="10" height="10" rx="1" fill="#2563eb"/><rect x="30" y="4" width="18" height="18" rx="2" fill="#06101e" stroke="#2563eb" stroke-width="1.5"/><rect x="34" y="8" width="10" height="10" rx="1" fill="#2563eb"/><rect x="4" y="30" width="18" height="18" rx="2" fill="#06101e" stroke="#2563eb" stroke-width="1.5"/><rect x="8" y="34" width="10" height="10" rx="1" fill="#2563eb"/><rect x="30" y="30" width="4" height="4" rx="1" fill="#2563eb"/><rect x="36" y="30" width="4" height="4" rx="1" fill="#2563eb"/><rect x="42" y="30" width="6" height="4" rx="1" fill="#2563eb"/></svg></div><div class="qr-lbl">Scan to verify</div><div class="pid" id="pid-val">STP-2024-AK7823</div></div></div>
+              <div class="stats-grid"><div class="sc"><div class="sl">Trust Score</div><div class="sv" id="stat-trust">72</div><div class="ss"><span class="up">+5</span> this month</div></div><div class="sc"><div class="sl">Verified Skills</div><div class="sv" id="stat-skills">8</div><div class="ss"><span class="up">+2</span> added</div></div><div class="sc"><div class="sl">Recruiter Views</div><div class="sv">24</div><div class="ss"><span class="up">+8</span> this week</div></div><div class="sc"><div class="sl">Certifications</div><div class="sv" id="stat-certs">3</div><div class="ss" style="color:#bbb;">1 pending</div></div></div>
+              <div class="two-col">
+                <div class="card" id="card-skills"><div class="ch"><div class="ct">Skills</div><button class="ca">+ Add skill</button></div><div id="skills-list"></div></div>
+                <div class="card" id="card-certs"><div class="ch"><div class="ct">Certifications</div><button class="ca">+ Upload</button></div><div id="certs-list"></div></div>
+              </div>
+              <div class="two-col">
+                <div class="card"><div class="ch"><div class="ct">Recruiter views</div><button class="ca">View all</button></div><div id="views-list"></div></div>
+                <div class="card"><div class="ch"><div class="ct">Recent activity</div></div><div id="activity-list"></div></div>
+              </div>
+            </div>
+          </div>
+          <!-- ─── PUBLIC PROFILE VIEW ─── -->
+          <div class="view" id="view-public">
+            <div class="topbar"><div><div class="tb-title">Public Passport</div><div class="tb-sub" id="pub-passport-sub">Shareable verified profile · STP-2024-AK7823</div></div><div class="tb-right"><div class="verified-pill"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Publicly Verified</div></div></div>
+            <div class="pc">
+              <div class="ph" style="background:linear-gradient(140deg,#0a1a3a,#06101e);border:1px solid #1e3a6e;">
+                <div class="ph-l">
+                  <div style="font-size:9px;letter-spacing:2px;color:#3a5a7a;text-transform:uppercase;margin-bottom:12px;">Digital Skill Passport</div>
+                  <div class="ph-user">
+                    <div class="ph-av" id="pub-av">AK</div>
+                    <div>
+                      <div class="ph-name" id="pub-name">Arjun Kumar</div>
+                      <div class="ph-role" id="pub-role">Full Stack Developer · VIT University · Class of 2024</div>
+                      <div class="ph-ver"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Identity Verified</div>
+                    </div>
+                  </div>
+                  <div class="ph-badges" id="pub-badges"></div>
+                  <div class="ph-trust"><span class="ph-tl">Trust Score</span><div class="ph-tb"><div class="ph-tf" id="pub-trust-fill" style="width:72%"></div></div><span class="ph-tn" id="pub-trust-val">72/100</span></div>
+                </div>
+                <div class="ph-r">
+                    <div class="qr-wrap" style="width:80px;height:80px;"><svg width="64" height="64" viewBox="0 0 52 52" fill="none"><rect x="4" y="4" width="18" height="18" rx="2" fill="#06101e" stroke="#2563eb" stroke-width="1.5"/><rect x="8" y="8" width="10" height="10" rx="1" fill="#2563eb"/><rect x="30" y="4" width="18" height="18" rx="2" fill="#06101e" stroke="#2563eb" stroke-width="1.5"/><rect x="34" y="8" width="10" height="10" rx="1" fill="#2563eb"/><rect x="4" y="30" width="18" height="18" rx="2" fill="#06101e" stroke="#2563eb" stroke-width="1.5"/><rect x="8" y="34" width="10" height="10" rx="1" fill="#2563eb"/><rect x="30" y="30" width="4" height="4" rx="1" fill="#2563eb"/><rect x="36" y="30" width="4" height="4" rx="1" fill="#2563eb"/><rect x="42" y="30" width="6" height="4" rx="1" fill="#2563eb"/></svg></div>
+                    <div style="font-size:9px;color:#3a5a7a;text-align:center;margin-top:5px;">Scan to verify</div>
+                    <div style="font-size:9px;color:#2a4060;letter-spacing:.8px;margin-top:2px;" id="pub-pid-val">STP-2024-AK7823</div>
+                    <button style="font-size:11px;padding:5px 10px;border:1px solid #ddd;border-radius:6px;background:#fafafa;color:#2563eb;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:8px;width:100%;">Share link</button>
+                </div>
+              </div>
+              <div class="two-col">
+                <div class="card"><div class="ch"><div class="ct">Verified skills</div><span class="bv" id="pub-skill-count">8 skills</span></div><div id="pub-skills-list"></div></div>
+                <div>
+                    <div class="card"><div class="ch"><div class="ct">Certifications</div></div><div id="pub-certs-list"></div></div>
+                    <div class="card"><div class="ch"><div class="ct">Achievement badges</div></div><div class="badges-grid" id="pub-badges-grid"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ─── RECRUITER VIEW ─── -->
+          <div class="view" id="view-recruiter">
+            <div class="topbar"><div><div class="tb-title">Recruiter Portal</div><div class="tb-sub">Candidate Search & Verification</div></div><div class="tb-right"><div class="search-wrap"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input placeholder="Search candidates..." id="cand-search-input"/></div></div></div>
+            <div class="pc">
+              <div class="stats-grid"><div class="sc"><div class="sl">Total Profiles</div><div class="sv" id="rec-stat-total">0</div></div><div class="sc"><div class="sl">Verified Today</div><div class="sv">12</div></div><div class="sc"><div class="sl">Active Searches</div><div class="sv">4</div></div><div class="sc"><div class="sl">Avg Trust Score</div><div class="sv">64</div></div></div>
+              <div class="card">
+                <div class="ch"><div class="ct">Candidate pool</div><div style="display:flex;gap:5px;"><button class="ni active" style="font-size:10px;padding:4px 10px;">All</button><button class="ni" style="font-size:10px;padding:4px 10px;">Verified</button></div></div>
+                <table class="cand-table"><thead><tr><th>Candidate</th><th>Experience</th><th>Trust Score</th><th>Status</th><th>Actions</th></tr></thead><tbody id="cand-list"></tbody></table>
+              </div>
+              <div class="two-col">
+                <div class="card">
+                    <div class="ch"><div class="ct">Verify a passport</div></div>
+                    <input class="verify-input" placeholder="Enter Passport ID e.g. STP-2024-AK7823" id="verify-pid-input"/>
+                    <button class="vbtn" onclick="verifyPassport()">Verify →</button>
+                    <div id="verify-res" style="display:none;"></div>
+                </div>
+                <div class="card"><div class="ch"><div class="ct">Recent search history</div></div><div id="search-history"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ─── AI TOOLS VIEW ─── -->
+          <div class="view" id="view-ai">
+            <div class="topbar"><div><div class="tb-title">AI Tools</div><div class="tb-sub">Personalised recommendations</div></div><div class="tb-right"><div class="tabs-bar"><button class="tab active">AI Recommendations</button><button class="tab">Resume Builder</button></div></div></div>
+            <div class="pc">
+              <div class="ai-hero"><div class="ai-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7eb3f7" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div><div><div class="ai-title" style="color:#fff;font-family:'DM Serif Display';font-size:22px;">AI Assistant</div><div class="ai-sub" style="color:#888;font-size:13px;">Based on your verified skills and trust score.</div></div><div class="ai-pill"><span class="ai-num" id="ai-trust-score">72</span><span class="ai-lbl" style="color:#7eb3f7;font-size:10px;">Trust Score</span></div></div>
+              <div class="two-col">
+                <div class="card" style="margin-bottom:0"><div class="ch"><div class="ct">Top recommendations</div></div><div id="ai-recs-list"></div></div>
+                <div>
+                    <div class="card" style="margin-bottom:13px"><div class="ch"><div class="ct">Market match</div></div><div id="market-match-list"></div></div>
+                    <div class="card" style="margin-bottom:0"><div class="ch"><div class="ct">Skill gap analysis</div></div><div id="skill-gap-list"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div><!-- main-body -->
+      </div><!-- main-wrap -->
+    </div><!-- pg-dashboard -->
+  </div>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
